@@ -131,7 +131,7 @@ namespace RadiationSim.UI
             scroll.inertia = false;
             scroll.scrollSensitivity = 32f;
 
-            var vp = new GameObject("Viewport");
+            var vp = new GameObject("Область_просмотра");
             vp.transform.SetParent(panelObj.transform, false);
             var vpImg = vp.AddComponent<Image>();
             vpImg.sprite = _whiteSprite;
@@ -140,7 +140,7 @@ namespace RadiationSim.UI
             StretchFill(vprt);
             vp.AddComponent<Mask>().showMaskGraphic = false;
 
-            var content = new GameObject("Content");
+            var content = new GameObject("Содержимое");
             content.transform.SetParent(vp.transform, false);
             var crt = content.AddComponent<RectTransform>();
             SetRect(crt, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
@@ -192,7 +192,7 @@ namespace RadiationSim.UI
 
         public void CreateSectionTitle(Transform parent, string title)
         {
-            var t = CreateText("Sec_" + title, parent, title, 12, AccentCyan, TextAnchor.MiddleLeft);
+            var t = CreateText("Раздел_" + title, parent, title, 12, AccentCyan, TextAnchor.MiddleLeft);
             t.fontStyle = FontStyle.Bold;
             WithLayout(t.gameObject, h: 20f);
         }
@@ -225,14 +225,14 @@ namespace RadiationSim.UI
             btn.targetGraphic = img;
             btn.navigation = new Navigation { mode = Navigation.Mode.None };
 
-            textComp = CreateText("Label", go.transform, label, 12, TextMain, TextAnchor.MiddleCenter);
+            textComp = CreateText("Подпись", go.transform, label, 12, TextMain, TextAnchor.MiddleCenter);
             StretchFill(textComp.rectTransform);
             return btn;
         }
 
         public Toggle CreateToggle(Transform parent, string label, Action<bool> onChanged)
         {
-            var row = CreateHorizontalRow("Tog_" + label, parent, 24f, 8f);
+            var row = CreateHorizontalRow("Переключатель_" + label, parent, 24f, 8f);
             var hlg = row.GetComponent<HorizontalLayoutGroup>();
             hlg.childForceExpandWidth = false;
             hlg.childForceExpandHeight = false;
@@ -246,11 +246,11 @@ namespace RadiationSim.UI
             var tog = row.AddComponent<Toggle>();
             tog.navigation = new Navigation { mode = Navigation.Mode.None };
 
-            var box = CreatePanel("Box", row.transform, BgCard, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(20f, 20f));
+            var box = CreatePanel("Флажок", row.transform, BgCard, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(20f, 20f));
             WithLayout(box, w: 20f, h: 20f, minW: 20f);
-            var check = CreatePanel("Check", box.transform, AccentCyan, new Vector2(0.2f, 0.2f), new Vector2(0.8f, 0.8f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            var check = CreatePanel("Галочка", box.transform, AccentCyan, new Vector2(0.2f, 0.2f), new Vector2(0.8f, 0.8f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
 
-            var lbl = CreateText("Lbl", row.transform, label, 12, TextMain, TextAnchor.MiddleLeft);
+            var lbl = CreateText("Подпись", row.transform, label, 12, TextMain, TextAnchor.MiddleLeft);
             WithLayout(lbl.gameObject, h: 22f, flexW: 1f);
 
             tog.targetGraphic = box.GetComponent<Image>();
@@ -262,17 +262,17 @@ namespace RadiationSim.UI
 
         public LabeledSlider CreateLabeledSlider(Transform parent, string label, float min, float max, float defVal, string fmt, Action<float> onChanged, bool wholeNumbers = false)
         {
-            var row = new GameObject("SliderRow_" + label);
+            var row = new GameObject("Строка_слайдера_" + label);
             row.transform.SetParent(parent, false);
             WithLayout(row, h: 32f);
 
-            var lbl = CreateText("Lbl", row.transform, label, 11, TextMuted, TextAnchor.UpperLeft);
+            var lbl = CreateText("Подпись", row.transform, label, 11, TextMuted, TextAnchor.UpperLeft);
             SetRect(lbl.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f), Vector2.zero, new Vector2(-56f, 16f));
 
-            var valText = CreateText("Val", row.transform, defVal.ToString(fmt), 11, TextMain, TextAnchor.UpperRight);
+            var valText = CreateText("Значение", row.transform, defVal.ToString(fmt), 11, TextMain, TextAnchor.UpperRight);
             SetRect(valText.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), Vector2.zero, new Vector2(54f, 16f));
 
-            var slider = CreateBareSlider("Slider", row.transform, min, max, defVal);
+            var slider = CreateBareSlider("Слайдер", row.transform, min, max, defVal);
             slider.wholeNumbers = wholeNumbers;
             SetRect(slider.GetComponent<RectTransform>(), new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(0f, 16f));
 
@@ -295,28 +295,28 @@ namespace RadiationSim.UI
             hitArea.color = Color.clear;
             hitArea.raycastTarget = true;
 
-            var bg = CreatePanel("Bg", go.transform, BgCard, new Vector2(0f, 0.30f), new Vector2(1f, 0.70f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            var bg = CreatePanel("Фон", go.transform, BgCard, new Vector2(0f, 0.30f), new Vector2(1f, 0.70f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             var bgRt = bg.GetComponent<RectTransform>();
             bgRt.offsetMin = new Vector2(6f, 0f);
             bgRt.offsetMax = new Vector2(-6f, 0f);
 
-            var fillArea = new GameObject("FillArea");
+            var fillArea = new GameObject("Область_заполнения");
             fillArea.transform.SetParent(go.transform, false);
             var fart = fillArea.AddComponent<RectTransform>();
             SetRect(fart, new Vector2(0f, 0.30f), new Vector2(1f, 0.70f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             fart.offsetMin = new Vector2(6f, 0f);
             fart.offsetMax = new Vector2(-6f, 0f);
 
-            var fill = CreatePanel("Fill", fillArea.transform, AccentCyan, Vector2.zero, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            var fill = CreatePanel("Заполнение", fillArea.transform, AccentCyan, Vector2.zero, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
 
-            var handleArea = new GameObject("HandleArea");
+            var handleArea = new GameObject("Область_ползунка");
             handleArea.transform.SetParent(go.transform, false);
             var hart = handleArea.AddComponent<RectTransform>();
             StretchFill(hart);
             hart.offsetMin = new Vector2(6f, 0f);
             hart.offsetMax = new Vector2(-6f, 0f);
 
-            var handle = CreatePanel("Handle", handleArea.transform, TextMain, new Vector2(0f, 0.1f), new Vector2(0f, 0.9f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(12f, 0f));
+            var handle = CreatePanel("Ползунок", handleArea.transform, TextMain, new Vector2(0f, 0.1f), new Vector2(0f, 0.9f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(12f, 0f));
 
             var slider = go.AddComponent<Slider>();
             slider.navigation = new Navigation { mode = Navigation.Mode.None };
@@ -340,26 +340,26 @@ namespace RadiationSim.UI
 
             var dd = go.AddComponent<Dropdown>();
             dd.navigation = new Navigation { mode = Navigation.Mode.None };
-            var caption = CreateText("Label", go.transform, options[0], 13, TextMain, TextAnchor.MiddleLeft);
+            var caption = CreateText("Подпись", go.transform, options[0], 13, TextMain, TextAnchor.MiddleLeft);
             SetRect(caption.rectTransform, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(-8f, 0f), new Vector2(-24f, 0f));
             dd.captionText = caption;
 
-            var tpl = CreatePanel("Template", go.transform, BgHeader, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 1f), new Vector2(0f, -2f), new Vector2(0f, 132f), raycast: true);
+            var tpl = CreatePanel("Шаблон_списка", go.transform, BgHeader, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 1f), new Vector2(0f, -2f), new Vector2(0f, 132f), raycast: true);
             var scroll = tpl.AddComponent<ScrollRect>();
 
-            var vp = new GameObject("Viewport");
+            var vp = new GameObject("Область_просмотра");
             vp.transform.SetParent(tpl.transform, false);
             var vpImg = vp.AddComponent<Image>();
             vpImg.sprite = _whiteSprite;
             StretchFill(vpImg.rectTransform);
             vp.AddComponent<Mask>().showMaskGraphic = false;
 
-            var content = new GameObject("Content");
+            var content = new GameObject("Содержимое");
             content.transform.SetParent(vp.transform, false);
             var crt = content.AddComponent<RectTransform>();
             SetRect(crt, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(0f, 30f));
 
-            var itemGo = new GameObject("Item");
+            var itemGo = new GameObject("Пункт");
             itemGo.transform.SetParent(content.transform, false);
             var itemBg = itemGo.AddComponent<Image>();
             itemBg.sprite = _whiteSprite;
@@ -367,7 +367,7 @@ namespace RadiationSim.UI
             SetRect(itemBg.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(0f, 30f));
             var itemToggle = itemGo.AddComponent<Toggle>();
             itemToggle.targetGraphic = itemBg;
-            var itemLbl = CreateText("ItemLabel", itemGo.transform, "Opt", 12, TextMain, TextAnchor.MiddleLeft);
+            var itemLbl = CreateText("Подпись_пункта", itemGo.transform, "Вариант", 12, TextMain, TextAnchor.MiddleLeft);
             SetRect(itemLbl.rectTransform, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), new Vector2(6f, 0f), new Vector2(-12f, 0f));
 
             scroll.viewport = vpImg.rectTransform;

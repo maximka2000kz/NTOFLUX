@@ -87,7 +87,7 @@ namespace RadiationSim.Editor
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             // Static Camera
-            var camGo = new GameObject("Main Camera");
+            var camGo = new GameObject("Главная камера");
             camGo.tag = "MainCamera";
             var cam = camGo.AddComponent<Camera>();
             cam.fieldOfView = 42f;
@@ -103,7 +103,7 @@ namespace RadiationSim.Editor
             camGo.transform.LookAt(new Vector3(0f, 0.65f, 0.2f));
 
             // Key & Fill Lights
-            var keyGo = new GameObject("Directional Light Key");
+            var keyGo = new GameObject("Основной свет");
             var keyLight = keyGo.AddComponent<Light>();
             keyLight.type = LightType.Directional;
             keyLight.color = new Color(0.97f, 0.98f, 1.0f);
@@ -111,7 +111,7 @@ namespace RadiationSim.Editor
             keyLight.shadows = LightShadows.Soft;
             keyGo.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
 
-            var fillGo = new GameObject("Directional Light Fill");
+            var fillGo = new GameObject("Заполняющий свет");
             var fillLight = fillGo.AddComponent<Light>();
             fillLight.type = LightType.Directional;
             fillLight.color = new Color(0.55f, 0.70f, 0.92f);
@@ -123,7 +123,7 @@ namespace RadiationSim.Editor
             RenderSettings.ambientLight = new Color(0.16f, 0.20f, 0.26f);
 
             // Global Volume + Bloom
-            var volGo = new GameObject("Global Volume");
+            var volGo = new GameObject("Постобработка");
             var vol = volGo.AddComponent<Volume>();
             vol.isGlobal = true;
             var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>("Assets/Settings/RadiationVolumeProfile.asset");
@@ -142,15 +142,15 @@ namespace RadiationSim.Editor
 
             // Lab TestBench + Emitter Rig
             var benchInst = (GameObject)PrefabUtility.InstantiatePrefab(prefabs["Lab_TestBench"]);
-            benchInst.name = "Lab_TestBench";
+            benchInst.name = "Лабораторный стенд";
             benchInst.transform.position = Vector3.zero;
 
             var emitterInst = (GameObject)PrefabUtility.InstantiatePrefab(prefabs["Emitter_Rig"]);
-            emitterInst.name = "Emitter_Rig";
+            emitterInst.name = "Излучатель радиации";
             emitterInst.transform.position = new Vector3(0f, 0f, -4.4f);
 
             // SimulationSystem
-            var sysGo = new GameObject("SimulationSystem");
+            var sysGo = new GameObject("Система симуляции");
             var simCtrl = sysGo.AddComponent<SimulationController>();
             var so = new SerializedObject(simCtrl);
             SetObjectRef(so, "particleInstancedMaterial", materials["Particle"]);
@@ -173,7 +173,7 @@ namespace RadiationSim.Editor
             soInt.ApplyModifiedPropertiesWithoutUndo();
 
             // Isolated UI GameObject
-            var uiGo = new GameObject("SimulationUI");
+            var uiGo = new GameObject("Интерфейс симуляции");
             var uiComp = uiGo.AddComponent<SimulationDebugUI>();
             var soUi = new SerializedObject(uiComp);
             SetObjectRef(soUi, "controllerSource", simCtrl);

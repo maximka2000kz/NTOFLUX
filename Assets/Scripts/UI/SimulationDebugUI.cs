@@ -116,14 +116,14 @@ namespace RadiationSim.UI
         private static void EnsureEventSystem()
         {
             if (EventSystem.current != null) return;
-            var es = new GameObject("EventSystem");
+            var es = new GameObject("Система событий");
             es.AddComponent<EventSystem>();
             es.AddComponent<InputSystemUIInputModule>();
         }
 
         private void BuildUI()
         {
-            _canvasRoot = new GameObject("RadiationSim_HUD_Canvas");
+            _canvasRoot = new GameObject("Канвас_HUD");
             _canvasRoot.transform.SetParent(transform, false);
 
             var canvas = _canvasRoot.AddComponent<Canvas>();
@@ -147,7 +147,7 @@ namespace RadiationSim.UI
 
         private GameObject BuildTopBar()
         {
-            var topBar = _ui.CreatePanel("TopBar", _canvasRoot.transform, UguiFactory.BgHeader,
+            var topBar = _ui.CreatePanel("Верхняя_панель", _canvasRoot.transform, UguiFactory.BgHeader,
                 new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
                 Vector2.zero, new Vector2(0f, 54f), raycast: true);
 
@@ -160,11 +160,11 @@ namespace RadiationSim.UI
             hlg.childForceExpandWidth = false;
             hlg.childForceExpandHeight = false;
 
-            _telemetryText = _ui.CreateText("TelemetryText", topBar.transform,
+            _telemetryText = _ui.CreateText("Телеметрия", topBar.transform,
                 "FPS: 60 | CPU: 0.00 мс (1%) | GPU: 0.00 мс | Частицы: 0 | Объекты: 0", 14, UguiFactory.TextMain, TextAnchor.MiddleLeft);
             UguiFactory.WithLayout(_telemetryText.gameObject, h: 36f, minW: 420f, flexW: 1f);
 
-            _presetDropdown = _ui.CreateDropdown("PresetDropdown", topBar.transform, new[]
+            _presetDropdown = _ui.CreateDropdown("Выбор_пресета", topBar.transform, new[]
             {
                 "1. Бетон (экспон. затухание)",
                 "2. Зеркало + Магнит + Коробка",
@@ -174,30 +174,30 @@ namespace RadiationSim.UI
             UguiFactory.WithLayout(_presetDropdown.gameObject, w: 265f, h: 34f);
             _presetDropdown.onValueChanged.AddListener(idx => _controller?.LoadPreset((PresetScenario)idx));
 
-            var pauseBtn = _ui.CreateButton("PauseBtn", topBar.transform, "Пауза", new Color(0.16f, 0.42f, 0.62f, 1f), out _pauseBtnText);
+            var pauseBtn = _ui.CreateButton("Кнопка_паузы", topBar.transform, "Пауза", new Color(0.16f, 0.42f, 0.62f, 1f), out _pauseBtnText);
             UguiFactory.WithLayout(pauseBtn.gameObject, w: 108f, h: 34f);
             pauseBtn.onClick.AddListener(() => { if (_controller == null) return; _controller.IsPaused = !_controller.IsPaused; UpdatePauseButtonLabel(); });
 
-            var resetBtn = _ui.CreateButton("ResetBtn", topBar.transform, "Сброс", new Color(0.55f, 0.24f, 0.18f, 1f), out _);
+            var resetBtn = _ui.CreateButton("Кнопка_сброса", topBar.transform, "Сброс", new Color(0.55f, 0.24f, 0.18f, 1f), out _);
             UguiFactory.WithLayout(resetBtn.gameObject, w: 90f, h: 34f);
             resetBtn.onClick.AddListener(() => _controller?.ResetSimulation());
 
-            var spdLbl = _ui.CreateText("SpeedLbl", topBar.transform, "Скорость:", 13, UguiFactory.TextMuted, TextAnchor.MiddleRight);
+            var spdLbl = _ui.CreateText("Подпись_скорости", topBar.transform, "Скорость:", 13, UguiFactory.TextMuted, TextAnchor.MiddleRight);
             UguiFactory.WithLayout(spdLbl.gameObject, w: 68f, h: 34f);
 
-            var spdSlider = _ui.CreateBareSlider("SpeedSlider", topBar.transform, 0.1f, 3.0f, 1.0f);
+            var spdSlider = _ui.CreateBareSlider("Слайдер_скорости", topBar.transform, 0.1f, 3.0f, 1.0f);
             UguiFactory.WithLayout(spdSlider.gameObject, w: 115f, h: 26f);
 
-            var spdVal = _ui.CreateText("SpeedVal", topBar.transform, "1.0x", 13, UguiFactory.AccentCyan, TextAnchor.MiddleLeft);
+            var spdVal = _ui.CreateText("Значение_скорости", topBar.transform, "1.0x", 13, UguiFactory.AccentCyan, TextAnchor.MiddleLeft);
             UguiFactory.WithLayout(spdVal.gameObject, w: 42f, h: 34f);
             _speedSlider = new LabeledSlider(spdSlider, spdVal, "0.0'x'");
             spdSlider.onValueChanged.AddListener(v => { if (_controller != null) _controller.SimulationSpeed = v; spdVal.text = $"{v:F1}x"; });
 
-            var togLeft = _ui.CreateButton("ToggleLeftBtn", topBar.transform, "Излучатель", UguiFactory.BgCard, out _);
+            var togLeft = _ui.CreateButton("Кнопка_панели_излучателя", topBar.transform, "Излучатель", UguiFactory.BgCard, out _);
             UguiFactory.WithLayout(togLeft.gameObject, w: 116f, h: 34f);
             togLeft.onClick.AddListener(() => { if (_leftPanel != null) _leftPanel.SetActive(!_leftPanel.activeSelf); });
 
-            var togRight = _ui.CreateButton("ToggleRightBtn", topBar.transform, "Инспектор", UguiFactory.BgCard, out _);
+            var togRight = _ui.CreateButton("Кнопка_панели_инспектора", topBar.transform, "Инспектор", UguiFactory.BgCard, out _);
             UguiFactory.WithLayout(togRight.gameObject, w: 116f, h: 34f);
             togRight.onClick.AddListener(() => { if (_rightPanel != null) _rightPanel.SetActive(!_rightPanel.activeSelf); });
 
@@ -206,18 +206,18 @@ namespace RadiationSim.UI
 
         private void BuildLeftPanel()
         {
-            var content = _ui.MakeScrollablePanel("LeftPanel", _canvasRoot.transform,
+            var content = _ui.MakeScrollablePanel("Левая_панель_излучателя", _canvasRoot.transform,
                 new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(10f, 44f), new Vector2(332f, -62f), out _leftPanel);
 
             _ui.CreateSectionTitle(content, "ИЗЛУЧАТЕЛЬ РАДИАЦИИ");
 
-            var modeRow = _ui.CreateHorizontalRow("ModeRow", content, 28f, 6f);
+            var modeRow = _ui.CreateHorizontalRow("Строка_режимов", content, 28f, 6f);
             string[] modeNames = { "Сфера", "Конус", "Луч" };
             for (int i = 0; i < 3; i++)
             {
                 int idx = i;
-                var btn = _ui.CreateButton($"Mode_{i}", modeRow.transform, modeNames[i], UguiFactory.BgCard, out _);
+                var btn = _ui.CreateButton($"Режим_{modeNames[i]}", modeRow.transform, modeNames[i], UguiFactory.BgCard, out _);
                 _modeButtons[i] = btn;
                 btn.onClick.AddListener(() =>
                 {
@@ -235,8 +235,8 @@ namespace RadiationSim.UI
             _emLife = _ui.CreateLabeledSlider(content, "Время жизни (с)", 1.0f, 10f, 4.5f, "F1", v => { if (_controller != null) _controller.Emitter.BaseLifetime = v; });
             _emVar = _ui.CreateLabeledSlider(content, "Разброс жизни", 0f, 0.55f, 0.25f, "F2", v => { if (_controller != null) _controller.Emitter.LifetimeVariance = v; });
             _emCharge = _ui.CreateLabeledSlider(content, "Заряд частицы (q)", -2f, 2f, 1f, "F1", v => { if (_controller != null) _controller.Emitter.ParticleCharge = v; });
-            _emYaw = _ui.CreateLabeledSlider(content, "Поворот Yaw (°)", -180f, 180f, 0f, "F0", v => { if (_controller != null) { _controller.Emitter.YawDeg = v; _controller.ApplyEmitterSettings(); } });
-            _emPitch = _ui.CreateLabeledSlider(content, "Наклон Pitch (°)", -45f, 45f, 0f, "F0", v => { if (_controller != null) { _controller.Emitter.PitchDeg = v; _controller.ApplyEmitterSettings(); } });
+            _emYaw = _ui.CreateLabeledSlider(content, "Поворот (°)", -180f, 180f, 0f, "F0", v => { if (_controller != null) { _controller.Emitter.YawDeg = v; _controller.ApplyEmitterSettings(); } });
+            _emPitch = _ui.CreateLabeledSlider(content, "Наклон (°)", -45f, 45f, 0f, "F0", v => { if (_controller != null) { _controller.Emitter.PitchDeg = v; _controller.ApplyEmitterSettings(); } });
 
             _ui.CreateSectionTitle(content, "СЕТКА ДОЗИМЕТРОВ");
             _gridX = _ui.CreateLabeledSlider(content, "Кол-во по X", 1f, 6f, 3f, "F0", null, wholeNumbers: true);
@@ -244,7 +244,7 @@ namespace RadiationSim.UI
             _gridScale = _ui.CreateLabeledSlider(content, "Размер сфер", 0.6f, 2.2f, 1.55f, "F2", null);
             _gridSpace = _ui.CreateLabeledSlider(content, "Шаг (м)", 0.8f, 2.8f, 1.8f, "F2", null);
 
-            var rebuildBtn = _ui.CreateButton("RebuildGridBtn", content, "Применить сетку дозиметров", new Color(0.14f, 0.48f, 0.44f, 1f), out _);
+            var rebuildBtn = _ui.CreateButton("Кнопка_применить_сетку", content, "Применить сетку дозиметров", new Color(0.14f, 0.48f, 0.44f, 1f), out _);
             UguiFactory.WithLayout(rebuildBtn.gameObject, h: 28f);
             rebuildBtn.onClick.AddListener(() =>
             {
@@ -268,64 +268,64 @@ namespace RadiationSim.UI
 
         private void AddSpawnPair(Transform parent, string labelA, InteractableKind kindA, string labelB, InteractableKind kindB)
         {
-            var row = _ui.CreateHorizontalRow("SpawnRow", parent, 26f, 6f);
-            _ui.CreateButton("SpA", row.transform, labelA, UguiFactory.BgCard, out _)
+            var row = _ui.CreateHorizontalRow("Строка_создания", parent, 26f, 6f);
+            _ui.CreateButton($"Кнопка_{FormatKind(kindA)}", row.transform, labelA, UguiFactory.BgCard, out _)
                 .onClick.AddListener(() => _controller?.SpawnObject(kindA, new Vector3(Random.Range(-2.5f, 2.5f), 0f, Random.Range(-1.5f, 2.0f))));
-            _ui.CreateButton("SpB", row.transform, labelB, UguiFactory.BgCard, out _)
+            _ui.CreateButton($"Кнопка_{FormatKind(kindB)}", row.transform, labelB, UguiFactory.BgCard, out _)
                 .onClick.AddListener(() => _controller?.SpawnObject(kindB, new Vector3(Random.Range(-2.5f, 2.5f), 0f, Random.Range(-1.5f, 2.0f))));
         }
 
         private void BuildRightPanel()
         {
-            var content = _ui.MakeScrollablePanel("RightPanel", _canvasRoot.transform,
+            var content = _ui.MakeScrollablePanel("Правая_панель_инспектора", _canvasRoot.transform,
                 new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(1f, 1f),
                 new Vector2(-332f, 44f), new Vector2(-10f, -62f), out _rightPanel);
 
             _ui.CreateSectionTitle(content, "ВЫБРАННЫЙ ОБЪЕКТ");
 
-            _selTitleText = _ui.CreateText("SelTitle", content, "Нет выделения", 14, UguiFactory.AccentCyan, TextAnchor.MiddleLeft);
+            _selTitleText = _ui.CreateText("Заголовок_выделения", content, "Нет выделения", 14, UguiFactory.AccentCyan, TextAnchor.MiddleLeft);
             UguiFactory.WithLayout(_selTitleText.gameObject, h: 22f);
 
-            _selNoneText = _ui.CreateText("SelNoneHint", content,
+            _selNoneText = _ui.CreateText("Подсказка_без_выделения", content,
                 "Кликните мышью по объекту на стенде для выделения, перемещения и редактирования его физических параметров без паузы симуляции.",
                 13, UguiFactory.TextMuted, TextAnchor.UpperLeft);
             UguiFactory.WithLayout(_selNoneText.gameObject, h: 76f);
 
-            _selControlsGroup = _ui.CreateSubGroup("SelControls", content);
+            _selControlsGroup = _ui.CreateSubGroup("Группа_параметров_объекта", content);
             Transform root = _selControlsGroup.transform;
 
             _selEnabledToggle = _ui.CreateToggle(root, "Объект включен (активен)", val => EditSelected((ref EditablePropertySnapshot s) => s.IsEnabled = val));
-            _selYaw = _ui.CreateLabeledSlider(root, "Поворот Yaw (°)", -180f, 180f, 0f, "F0", v => EditSelected((ref EditablePropertySnapshot s) => s.YawDeg = v));
+            _selYaw = _ui.CreateLabeledSlider(root, "Поворот (°)", -180f, 180f, 0f, "F0", v => EditSelected((ref EditablePropertySnapshot s) => s.YawDeg = v));
             _selScale = _ui.CreateLabeledSlider(root, "Общий размер", 0.35f, 2.5f, 1f, "F2", v => EditSelected((ref EditablePropertySnapshot s) => s.Scale = new Vector3(v, v, s.Kind == InteractableKind.AttenuationShield ? s.Scale.z : v)));
             _selThick = _ui.CreateLabeledSlider(root, "Толщина блока (м)", 0.15f, 2.2f, 0.75f, "F2", v => EditSelected((ref EditablePropertySnapshot s) => s.Scale = new Vector3(s.Scale.x, s.Scale.y, v)));
             _thickRow = _selThick.Slider.transform.parent.gameObject;
 
-            _concreteGroup = _ui.CreateSubGroup("ConcreteProps", root);
+            _concreteGroup = _ui.CreateSubGroup("Параметры_бетона", root);
             _concDensity = _ui.CreateLabeledSlider(_concreteGroup.transform, "Плотность ρ (г/см³)", 0.3f, 8.0f, 2.0f, "F2", v => EditSelected((ref EditablePropertySnapshot s) => s.Density = v));
             _concMu = _ui.CreateLabeledSlider(_concreteGroup.transform, "Коэфф. ослабления μ", 0.1f, 3.5f, 0.85f, "F2", v => EditSelected((ref EditablePropertySnapshot s) => s.AttenuationCoeff = v));
 
-            _mirrorGroup = _ui.CreateSubGroup("MirrorProps", root);
+            _mirrorGroup = _ui.CreateSubGroup("Параметры_зеркала", root);
             _mirRefl = _ui.CreateLabeledSlider(_mirrorGroup.transform, "Отражение (R)", 0.2f, 1.0f, 0.98f, "F2", v => EditSelected((ref EditablePropertySnapshot s) => s.Reflectivity = v));
 
-            _magnetGroup = _ui.CreateSubGroup("MagnetProps", root);
+            _magnetGroup = _ui.CreateSubGroup("Параметры_магнита", root);
             _magStrength = _ui.CreateLabeledSlider(_magnetGroup.transform, "Сила поля B (Тл)", 0f, 5.0f, 2.0f, "F2", v => EditSelected((ref EditablePropertySnapshot s) => s.MagnetStrength = v));
-            var polBtn = _ui.CreateButton("PolarityBtn", _magnetGroup.transform, FormatPolarity(1), UguiFactory.BgCard, out _magPolarityText);
+            var polBtn = _ui.CreateButton("Кнопка_полярности", _magnetGroup.transform, FormatPolarity(1), UguiFactory.BgCard, out _magPolarityText);
             UguiFactory.WithLayout(polBtn.gameObject, h: 28f);
             polBtn.onClick.AddListener(() => EditSelected((ref EditablePropertySnapshot s) => { s.MagnetPolarity = s.MagnetPolarity >= 0 ? -1 : 1; _magPolarityText.text = FormatPolarity(s.MagnetPolarity); }));
 
-            _moderatorGroup = _ui.CreateSubGroup("ModeratorProps", root);
+            _moderatorGroup = _ui.CreateSubGroup("Параметры_замедлителя", root);
             _modGas = _ui.CreateLabeledSlider(_moderatorGroup.transform, "Плотность газа", 0.1f, 3.0f, 1.15f, "F2", v => EditSelected((ref EditablePropertySnapshot s) => s.ModeratorGasDensity = v));
 
-            _dosimeterGroup = _ui.CreateSubGroup("DosimeterProps", root);
-            _dosDoseText = _ui.CreateText("DoseVal", _dosimeterGroup.transform, "Накопленная доза: 0.00 мЗв", 14, UguiFactory.AccentAmber, TextAnchor.MiddleLeft);
+            _dosimeterGroup = _ui.CreateSubGroup("Параметры_дозиметра", root);
+            _dosDoseText = _ui.CreateText("Значение_дозы", _dosimeterGroup.transform, "Накопленная доза: 0.00 мЗв", 14, UguiFactory.AccentAmber, TextAnchor.MiddleLeft);
             UguiFactory.WithLayout(_dosDoseText.gameObject, h: 24f);
 
-            _graphiteGroup = _ui.CreateSubGroup("GraphiteProps", root);
-            _rodStatusText = _ui.CreateText("RodStatus", _graphiteGroup.transform, "Доза: 0.0 / 28.0\nСтатус: Накопление", 13, UguiFactory.TextMain, TextAnchor.UpperLeft);
+            _graphiteGroup = _ui.CreateSubGroup("Параметры_графита", root);
+            _rodStatusText = _ui.CreateText("Статус_стержня", _graphiteGroup.transform, "Доза: 0.0 / 28.0\nСтатус: Накопление", 13, UguiFactory.TextMain, TextAnchor.UpperLeft);
             UguiFactory.WithLayout(_rodStatusText.gameObject, h: 38f);
             _rodThresh = _ui.CreateLabeledSlider(_graphiteGroup.transform, "Порог крит. дозы", 2f, 60f, 28f, "F1", v => EditSelected((ref EditablePropertySnapshot s) => { s.CriticalThreshold = v; UpdateLiveDoseReadout(in s, force: true); }));
 
-            var delBtn = _ui.CreateButton("DeleteSelBtn", root, "Удалить объект (Del)", new Color(0.58f, 0.18f, 0.18f, 1f), out _);
+            var delBtn = _ui.CreateButton("Кнопка_удалить_объект", root, "Удалить объект (Del)", new Color(0.58f, 0.18f, 0.18f, 1f), out _);
             UguiFactory.WithLayout(delBtn.gameObject, h: 30f);
             delBtn.onClick.AddListener(() => _controller?.DeleteSelectedObject());
 
@@ -334,14 +334,14 @@ namespace RadiationSim.UI
 
         private void BuildBottomHintAndAlert()
         {
-            var hintBg = _ui.CreatePanel("BottomHint", _canvasRoot.transform, UguiFactory.BgHeader,
+            var hintBg = _ui.CreatePanel("Нижняя_подсказка", _canvasRoot.transform, UguiFactory.BgHeader,
                 new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 8f), new Vector2(760f, 28f));
-            var hintTxt = _ui.CreateText("HintTxt", hintBg.transform,
+            var hintTxt = _ui.CreateText("Текст_подсказки", hintBg.transform,
                 "ЛКМ: выбрать и перетащить по столу  |  Shift + ЛКМ: изменить высоту  |  Q / E: поворот объекта  |  Del: удалить",
                 13, UguiFactory.TextMuted, TextAnchor.MiddleCenter);
             UguiFactory.StretchFill(hintTxt.rectTransform);
 
-            _alertBannerText = _ui.CreateText("AlertBanner", _canvasRoot.transform, "", 16, UguiFactory.AccentAmber, TextAnchor.MiddleCenter);
+            _alertBannerText = _ui.CreateText("Баннер_оповещения", _canvasRoot.transform, "", 16, UguiFactory.AccentAmber, TextAnchor.MiddleCenter);
             UguiFactory.SetRect(_alertBannerText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -66f), new Vector2(620f, 32f));
             _alertBannerText.gameObject.SetActive(false);
         }
@@ -422,7 +422,7 @@ namespace RadiationSim.UI
 
             _selNoneText.gameObject.SetActive(false);
             _selControlsGroup.SetActive(true);
-            _selTitleText.text = $"{s.Name} ({s.Kind})";
+            _selTitleText.text = $"{s.Name} ({FormatKind(s.Kind)})";
 
             _selEnabledToggle.SetIsOnWithoutNotify(s.IsEnabled);
             _selYaw.Set(NormalizeYaw(s.YawDeg));
@@ -494,5 +494,18 @@ namespace RadiationSim.UI
 
         private static float NormalizeYaw(float yawDeg) => yawDeg > 180f ? yawDeg - 360f : yawDeg;
         private static string FormatPolarity(int polarity) => polarity >= 0 ? "Полярность: +1 (Вверх)" : "Полярность: -1 (Вниз)";
+
+        private static string FormatKind(InteractableKind kind) => kind switch
+        {
+            InteractableKind.OpaqueShield => "Свинцовый экран",
+            InteractableKind.AttenuationShield => "Бетонный блок",
+            InteractableKind.ReflectiveMirror => "Оптическое зеркало",
+            InteractableKind.ModeratorZone => "Газовый замедлитель",
+            InteractableKind.Electromagnet => "Электромагнит",
+            InteractableKind.DosimeterSphere => "Сфера-дозиметр",
+            InteractableKind.SecondaryEmitter => "Графитовый стержень",
+            InteractableKind.ShieldedBox => "Защитная коробка",
+            _ => kind.ToString()
+        };
     }
 }

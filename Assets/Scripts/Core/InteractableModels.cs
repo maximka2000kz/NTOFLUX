@@ -111,7 +111,7 @@ namespace RadiationSim.Core
     {
         public override InteractableKind Kind => InteractableKind.OpaqueShield;
 
-        public OpaqueShieldModel(int id, string name = "Lead Shield")
+        public OpaqueShieldModel(int id, string name = "Свинцовый экран")
             : base(id, name, new Vector3(0f, 0.70f, 0f), new Vector3(1.02f, 0.72f, 0.24f)) { }
 
         public override bool TryProcessSegment(
@@ -150,7 +150,7 @@ namespace RadiationSim.Core
         private readonly Vector3[] _worldCenters = new Vector3[WallBoxes.Length];
         private readonly Vector3[] _worldHalfExtents = new Vector3[WallBoxes.Length];
 
-        public ShieldedBoxModel(int id, string name = "Shielded Trap Box") : base(id, name)
+        public ShieldedBoxModel(int id, string name = "Защитная коробка") : base(id, name)
         {
             for (int i = 0; i < WallBoxes.Length; i++)
             {
@@ -219,7 +219,7 @@ namespace RadiationSim.Core
 
         private readonly System.Random _rng;
 
-        public AttenuationShieldModel(int id, string name = "Concrete Shield")
+        public AttenuationShieldModel(int id, string name = "Бетонный блок")
             : base(id, name, new Vector3(0f, 0.70f, 0f), new Vector3(0.90f, 0.66f, 0.50f))
         {
             _rng = new System.Random(1337 + id * 7919);
@@ -264,7 +264,7 @@ namespace RadiationSim.Core
 
         protected override bool NeedsHitNormal => true;
 
-        public ReflectiveMirrorModel(int id, string name = "Optical Mirror")
+        public ReflectiveMirrorModel(int id, string name = "Оптическое зеркало")
             : base(id, name, new Vector3(0f, 0.85f, 0.02f), new Vector3(0.72f, 0.46f, 0.06f)) { }
 
         public override void SyncTransform(Vector3 position, Quaternion rotation, Vector3 scale)
@@ -312,7 +312,7 @@ namespace RadiationSim.Core
         public float GasDensity = 1.0f;
         public float MinSpeed = 2.0f;
 
-        public ModeratorZoneModel(int id, string name = "Gas Moderator")
+        public ModeratorZoneModel(int id, string name = "Газовый замедлитель")
             : base(id, name, new Vector3(0f, 0.75f, 0f), new Vector3(1.02f, 0.65f, 0.75f)) { }
 
         public override bool TryProcessSegment(
@@ -360,7 +360,7 @@ namespace RadiationSim.Core
         private float _effRadiusSq = 1.45f * 1.45f;
         private Vector3 _fieldDir = Vector3.up;
 
-        public ElectromagnetModel(int id, string name = "Electromagnet") : base(id, name) { }
+        public ElectromagnetModel(int id, string name = "Электромагнит") : base(id, name) { }
 
         public override void SyncTransform(Vector3 position, Quaternion rotation, Vector3 scale)
         {
@@ -400,7 +400,7 @@ namespace RadiationSim.Core
         private Vector3 _worldCenter = new Vector3(0f, 0.34f, 0f);
         private float _worldRadius = BaseRadius;
 
-        public DosimeterSensorModel(int id, string name = "Dosimeter Sphere") : base(id, name) { }
+        public DosimeterSensorModel(int id, string name = "Сфера-дозиметр") : base(id, name) { }
 
         public override void SyncTransform(Vector3 position, Quaternion rotation, Vector3 scale)
         {
@@ -460,7 +460,7 @@ namespace RadiationSim.Core
         private readonly Vector3 _localEmitOrigin = new Vector3(0f, 0.85f, 0f);
         private Vector3 _emitOrigin = new Vector3(0f, 0.85f, 0f);
 
-        public SecondaryEmitterModel(int id, string name = "Graphite Rod")
+        public SecondaryEmitterModel(int id, string name = "Графитовый стержень")
             : base(id, name, new Vector3(0f, 0.82f, 0f), new Vector3(0.24f, 0.62f, 0.24f)) { }
 
         public override void SyncTransform(Vector3 position, Quaternion rotation, Vector3 scale)

@@ -77,7 +77,7 @@ namespace RadiationSim.Simulation
             Application.runInBackground = true;
             IsPaused = false;
 
-            var containerGo = new GameObject("SimulationObjects");
+            var containerGo = new GameObject("Объекты симуляции");
             _objectsContainer = containerGo.transform;
             _objectsContainer.SetParent(transform, false);
 
@@ -203,7 +203,7 @@ namespace RadiationSim.Simulation
                 for (int iz = 0; iz < config.CountZ; iz++)
                 {
                     Vector3 pos = config.CenterPosition + new Vector3(ix * config.Spacing - halfX, 0f, iz * config.Spacing - halfZ);
-                    int id = SpawnInternal(InteractableKind.DosimeterSphere, $"Dosimeter_G_{ix}_{iz}", pos, 0f, Vector3.one * config.SphereScale);
+                    int id = SpawnInternal(InteractableKind.DosimeterSphere, $"Сфера-дозиметр ({ix + 1}-{iz + 1})", pos, 0f, Vector3.one * config.SphereScale);
                     if (_views.TryGetValue(id, out var view) && view != null)
                         _gridDosimeters.Add(view);
                 }
@@ -378,17 +378,17 @@ namespace RadiationSim.Simulation
             }
 
             // 3 concrete slabs arranged symmetrically inside the 40-deg cone (0.22m, 0.72m, 1.55m)
-            SpawnInternal<AttenuationShieldModel>(InteractableKind.AttenuationShield, "Concrete_Thin_0.22m", new Vector3(-2.15f, 0f, -0.70f), -34f, new Vector3(1.22f, 1.0f, 0.22f), ConfigureConcrete);
-            SpawnInternal<AttenuationShieldModel>(InteractableKind.AttenuationShield, "Concrete_Medium_0.72m", new Vector3(0.0f, 0f, -0.35f), 0f, new Vector3(1.22f, 1.0f, 0.72f), ConfigureConcrete);
-            SpawnInternal<AttenuationShieldModel>(InteractableKind.AttenuationShield, "Concrete_Thick_1.55m", new Vector3(2.15f, 0f, -0.70f), 34f, new Vector3(1.22f, 1.0f, 1.55f), ConfigureConcrete);
+            SpawnInternal<AttenuationShieldModel>(InteractableKind.AttenuationShield, "Бетон тонкий (0.22 м)", new Vector3(-2.15f, 0f, -0.70f), -34f, new Vector3(1.22f, 1.0f, 0.22f), ConfigureConcrete);
+            SpawnInternal<AttenuationShieldModel>(InteractableKind.AttenuationShield, "Бетон средний (0.72 м)", new Vector3(0.0f, 0f, -0.35f), 0f, new Vector3(1.22f, 1.0f, 0.72f), ConfigureConcrete);
+            SpawnInternal<AttenuationShieldModel>(InteractableKind.AttenuationShield, "Бетон толстый (1.55 м)", new Vector3(2.15f, 0f, -0.70f), 34f, new Vector3(1.22f, 1.0f, 1.55f), ConfigureConcrete);
 
             // Dosimeters aligned strictly along the radial ray behind each slab
-            SpawnInternal(InteractableKind.DosimeterSphere, "Dosimeter_Thin_1", new Vector3(-2.95f, 0f, 0.45f), 0f, Vector3.one * 1.6f);
-            SpawnInternal(InteractableKind.DosimeterSphere, "Dosimeter_Thin_2", new Vector3(-3.65f, 0f, 1.50f), 0f, Vector3.one * 1.6f);
-            SpawnInternal(InteractableKind.DosimeterSphere, "Dosimeter_Med_1", new Vector3(0.0f, 0f, 1.35f), 0f, Vector3.one * 1.6f);
-            SpawnInternal(InteractableKind.DosimeterSphere, "Dosimeter_Med_2", new Vector3(0.0f, 0f, 2.65f), 0f, Vector3.one * 1.6f);
-            SpawnInternal(InteractableKind.DosimeterSphere, "Dosimeter_Thick_1", new Vector3(2.95f, 0f, 0.45f), 0f, Vector3.one * 1.6f);
-            SpawnInternal(InteractableKind.DosimeterSphere, "Dosimeter_Thick_2", new Vector3(3.65f, 0f, 1.50f), 0f, Vector3.one * 1.6f);
+            SpawnInternal(InteractableKind.DosimeterSphere, "Дозиметр (тонкий 1)", new Vector3(-2.95f, 0f, 0.45f), 0f, Vector3.one * 1.6f);
+            SpawnInternal(InteractableKind.DosimeterSphere, "Дозиметр (тонкий 2)", new Vector3(-3.65f, 0f, 1.50f), 0f, Vector3.one * 1.6f);
+            SpawnInternal(InteractableKind.DosimeterSphere, "Дозиметр (средний 1)", new Vector3(0.0f, 0f, 1.35f), 0f, Vector3.one * 1.6f);
+            SpawnInternal(InteractableKind.DosimeterSphere, "Дозиметр (средний 2)", new Vector3(0.0f, 0f, 2.65f), 0f, Vector3.one * 1.6f);
+            SpawnInternal(InteractableKind.DosimeterSphere, "Дозиметр (толстый 1)", new Vector3(2.95f, 0f, 0.45f), 0f, Vector3.one * 1.6f);
+            SpawnInternal(InteractableKind.DosimeterSphere, "Дозиметр (толстый 2)", new Vector3(3.65f, 0f, 1.50f), 0f, Vector3.one * 1.6f);
         }
 
         private void SetupMirrorMagnetBoxPreset()
@@ -408,13 +408,13 @@ namespace RadiationSim.Simulation
             e.InverseSquareRefDist = 4.5f;
 
             // Angled mirror reflects +Z beam into +X along Z = +2.3
-            SpawnInternal<ReflectiveMirrorModel>(InteractableKind.ReflectiveMirror, "Mirror_Deflector_45", new Vector3(-5.3f, 0f, 2.3f), 135f, Vector3.one, mir =>
+            SpawnInternal<ReflectiveMirrorModel>(InteractableKind.ReflectiveMirror, "Оптическое зеркало 45°", new Vector3(-5.3f, 0f, 2.3f), 135f, Vector3.one, mir =>
             {
                 mir.Reflectivity = 0.98f;
             });
 
             // Magnet 1: ONLY active magnet initially, Yaw=+90 puts spine in back (+Z) and opens gap to camera
-            SpawnInternal<ElectromagnetModel>(InteractableKind.Electromagnet, "Magnet_1_Active", new Vector3(-0.9f, 0f, 2.3f), 90f, Vector3.one, mag =>
+            SpawnInternal<ElectromagnetModel>(InteractableKind.Electromagnet, "Электромагнит 1 (активный)", new Vector3(-0.9f, 0f, 2.3f), 90f, Vector3.one, mag =>
             {
                 mag.StrengthTesla = 1.60f;
                 mag.Polarity = -1;
@@ -429,17 +429,17 @@ namespace RadiationSim.Simulation
             }
 
             // Magnet 2 & Magnet 3: present on bench, zero influence initially
-            SpawnInternal<ElectromagnetModel>(InteractableKind.Electromagnet, "Magnet_2_Standby", new Vector3(-2.4f, 0f, -2.1f), 0f, Vector3.one, ConfigureStandbyMagnet);
-            SpawnInternal<ElectromagnetModel>(InteractableKind.Electromagnet, "Magnet_3_Standby", new Vector3(3.6f, 0f, 3.2f), 90f, Vector3.one, ConfigureStandbyMagnet);
+            SpawnInternal<ElectromagnetModel>(InteractableKind.Electromagnet, "Электромагнит 2 (резерв)", new Vector3(-2.4f, 0f, -2.1f), 0f, Vector3.one, ConfigureStandbyMagnet);
+            SpawnInternal<ElectromagnetModel>(InteractableKind.Electromagnet, "Электромагнит 3 (резерв)", new Vector3(3.6f, 0f, 3.2f), 90f, Vector3.one, ConfigureStandbyMagnet);
 
             // Closed Shielded Box positioned so Yaw=+200 aims +X aperture directly at incoming curved beam from Magnet_1
-            SpawnInternal(InteractableKind.ShieldedBox, "Shielded_Trap_Box", new Vector3(3.4f, 0f, 0.72f), 200f, Vector3.one);
+            SpawnInternal(InteractableKind.ShieldedBox, "Защитная коробка", new Vector3(3.4f, 0f, 0.72f), 200f, Vector3.one);
 
             // Dosimeter inside the closed box (sits on internal pad at Y=0.16)
-            SpawnInternal(InteractableKind.DosimeterSphere, "Dosimeter_Inside_Box", new Vector3(3.45f, 0.16f, 0.70f), 0f, Vector3.one * 1.55f);
+            SpawnInternal(InteractableKind.DosimeterSphere, "Дозиметр внутри коробки", new Vector3(3.45f, 0.16f, 0.70f), 0f, Vector3.one * 1.55f);
 
             // Control dosimeter behind solid rear wall of the box (stays cool blue)
-            SpawnInternal(InteractableKind.DosimeterSphere, "Dosimeter_Outside_Shielded", new Vector3(5.6f, 0f, 0.15f), 0f, Vector3.one * 1.5f);
+            SpawnInternal(InteractableKind.DosimeterSphere, "Дозиметр внешний (контроль)", new Vector3(5.6f, 0f, 0.15f), 0f, Vector3.one * 1.5f);
         }
 
         private void SetupModeratorGraphiteRodPreset()
@@ -459,7 +459,7 @@ namespace RadiationSim.Simulation
             e.InverseSquareRefDist = 3.5f;
 
             // Gas moderator slows down beam from 12.5 m/s to ~2.1 m/s
-            SpawnInternal<ModeratorZoneModel>(InteractableKind.ModeratorZone, "Gas_Moderator_Chamber", new Vector3(-1.5f, 0f, 0f), 0f, Vector3.one, mod =>
+            SpawnInternal<ModeratorZoneModel>(InteractableKind.ModeratorZone, "Газовый замедлитель", new Vector3(-1.5f, 0f, 0f), 0f, Vector3.one, mod =>
             {
                 mod.DragCoefficient = 3.1f;
                 mod.GasDensity = 1.15f;
@@ -467,7 +467,7 @@ namespace RadiationSim.Simulation
             });
 
             // Graphite rod absorbs thermalized stream -> becomes secondary omnidirectional emitter
-            SpawnInternal<SecondaryEmitterModel>(InteractableKind.SecondaryEmitter, "Graphite_Activation_Rod", new Vector3(1.8f, 0f, 0f), 0f, Vector3.one, rod =>
+            SpawnInternal<SecondaryEmitterModel>(InteractableKind.SecondaryEmitter, "Графитовый стержень", new Vector3(1.8f, 0f, 0f), 0f, Vector3.one, rod =>
             {
                 rod.CriticalThreshold = 28f;
                 rod.ThermalBoost = 4.0f;
@@ -484,7 +484,7 @@ namespace RadiationSim.Simulation
                 float angle = i * (Mathf.PI * 2f / ringCount);
                 if (Mathf.Abs(Mathf.Cos(angle) + 1f) < 0.25f) continue;
                 Vector3 pos = new Vector3(1.8f + Mathf.Cos(angle) * ringRadius, 0f, Mathf.Sin(angle) * ringRadius);
-                SpawnInternal(InteractableKind.DosimeterSphere, $"Dosimeter_Ring_{i}", pos, 0f, Vector3.one * 1.55f);
+                SpawnInternal(InteractableKind.DosimeterSphere, $"Дозиметр кольца {i + 1}", pos, 0f, Vector3.one * 1.55f);
             }
         }
 
@@ -502,9 +502,9 @@ namespace RadiationSim.Simulation
             e.ParticleCharge = 1.0f;
             e.InverseSquareRefDist = 2.5f;
 
-            SpawnInternal(InteractableKind.OpaqueShield, "Lead_Shield_1", new Vector3(-3.0f, 0f, 2.2f), -35f, Vector3.one);
-            SpawnInternal(InteractableKind.ReflectiveMirror, "Optical_Mirror_1", new Vector3(3.0f, 0f, 2.2f), -135f, Vector3.one);
-            SpawnInternal(InteractableKind.Electromagnet, "Electromagnet_1", new Vector3(0f, 0f, -3.2f), 0f, Vector3.one);
+            SpawnInternal(InteractableKind.OpaqueShield, "Свинцовый экран 1", new Vector3(-3.0f, 0f, 2.2f), -35f, Vector3.one);
+            SpawnInternal(InteractableKind.ReflectiveMirror, "Оптическое зеркало 1", new Vector3(3.0f, 0f, 2.2f), -135f, Vector3.one);
+            SpawnInternal(InteractableKind.Electromagnet, "Электромагнит 1", new Vector3(0f, 0f, -3.2f), 0f, Vector3.one);
             RebuildDosimeterGrid(new DosimeterGridConfig
             {
                 CountX = 3,
@@ -538,7 +538,7 @@ namespace RadiationSim.Simulation
             }
 
             int id = _core.AllocateId();
-            string finalName = string.IsNullOrEmpty(displayName) ? $"{kind}_{id}" : displayName;
+            string finalName = string.IsNullOrEmpty(displayName) ? $"{GetKindRussianName(kind)} {id}" : displayName;
             IRadiationInteractable model = CreateCoreModel(kind, id, finalName);
             if (configure != null && model is TModel typedModel)
                 configure(typedModel);
@@ -586,6 +586,22 @@ namespace RadiationSim.Simulation
                 InteractableKind.SecondaryEmitter => graphiteRodPrefab,
                 InteractableKind.ShieldedBox => shieldedBoxPrefab,
                 _ => null
+            };
+        }
+
+        private static string GetKindRussianName(InteractableKind kind)
+        {
+            return kind switch
+            {
+                InteractableKind.OpaqueShield => "Свинцовый экран",
+                InteractableKind.AttenuationShield => "Бетонный блок",
+                InteractableKind.ReflectiveMirror => "Оптическое зеркало",
+                InteractableKind.ModeratorZone => "Газовый замедлитель",
+                InteractableKind.Electromagnet => "Электромагнит",
+                InteractableKind.DosimeterSphere => "Сфера-дозиметр",
+                InteractableKind.SecondaryEmitter => "Графитовый стержень",
+                InteractableKind.ShieldedBox => "Защитная коробка",
+                _ => kind.ToString()
             };
         }
 
